@@ -4,7 +4,7 @@ The public informational site at [bazzite.plu.nz](https://bazzite.plu.nz/) intro
 
 ## Stack and deployment
 
-SolidJS, TypeScript, Vite, the pinned `@plunz/storybook` theme, and Cloudflare Workers Static Assets. The site has no API, account system, or analytics. The host is declared in `wrangler.jsonc`. The static asset fallback serves `/privacy` directly.
+SolidJS 2, TypeScript, Vite, the pinned `@plunz/storybook` theme, and Cloudflare Workers Static Assets. The site has no API, account system, or analytics. The host is declared in `wrangler.jsonc`. The static asset fallback serves `/privacy` directly.
 
 Use pnpm:
 

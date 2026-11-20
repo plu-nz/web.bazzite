@@ -1,5 +1,5 @@
 import { createEffect, createSignal, onCleanup, Show } from 'solid-js';
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import { Theme } from '@plunz/storybook';
 import { copy, detectLocale, readPreference, savePreference, type Locale, type Preference } from './locale';
 import '@plunz/storybook/styles.css';
@@ -27,12 +27,20 @@ function App() {
   window.addEventListener('popstate', onPop);
   window.addEventListener('languagechange', onLanguage);
   onCleanup(() => { window.removeEventListener('popstate', onPop); window.removeEventListener('languagechange', onLanguage); });
-  createEffect(() => {
-    document.documentElement.lang = locale();
-    document.title = `${privacy() ? t('privacy') : t('title')} | PLUNZ`;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', privacy() ? t('privacyIntro') : t('intro'));
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://bazzite.plu.nz${privacy() ? '/privacy' : '/'}`);
-  });
+  createEffect(
+    () => ({
+      lang: locale(),
+      title: `${privacy() ? t('privacy') : t('title')} | PLUNZ`,
+      description: privacy() ? t('privacyIntro') : t('intro'),
+      canonical: `https://bazzite.plu.nz${privacy() ? '/privacy' : '/'}`,
+    }),
+    head => {
+      document.documentElement.lang = head.lang;
+      document.title = head.title;
+      document.querySelector('meta[name="description"]')?.setAttribute('content', head.description);
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', head.canonical);
+    },
+  );
   return <Theme accent="green" shape="square">
     <a class="skip" href="#main">{t('skip')}</a>
     <header class="header shell">
