@@ -17,7 +17,7 @@ pnpm exec wrangler deploy --dry-run
 pnpm deploy
 ```
 
-The [source index](src/README.md), [public assets index](public/README.md), and [workflow index](.github/README.md) describe the files. See [AGENTS.md](AGENTS.md) for maintenance rules.
+The [source index](src/README.md), [public assets index](public/README.md), and [workflow index](.github/workflows/README.md) describe the files. See [AGENTS.md](AGENTS.md) for maintenance rules.
 
 ## Privacy statement sources
 
